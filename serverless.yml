@@ -25,6 +25,7 @@ provider:
       allowedMethods:
         - GET
         - POST
+        - PATCH
 
 package:
   patterns:
@@ -35,74 +36,61 @@ package:
     - "!.env*"
 
 functions:
-  crearObra:
-    handler: src/eventos/crear-obra/handler.handler
+  crearPlanta:
+    handler: src/plantas/crear-plantas/handler.handler
     events:
       - httpApi:
           method: POST
-          path: /obras
-  salud:
-    handler: src/salud/handler.handler
+          path: /plantas
+  listarPlanta:
+    handler: src/plantas/listar-plantas/handler.handler
     events:
       - httpApi:
           method: GET
-          path: /salud
-  crearEvento:
-    name: ${self:service}-${self:provider.stage}-crearEvento
-    handler: src/eventos/crear-evento/handler.handler
+          path: /plantas
+  crearIncidencia:
+    handler: src/incidencia/crear-incidencia/handler.handler
     events:
       - httpApi:
           method: POST
-          path: /events
-  buscarEvento:
-    name: ${self:service}-${self:provider.stage}-buscarEvento
-    handler: src/eventos/buscar-evento/handler.buscarEventoHandler
+          path: /incidencia
+  listarIncidencia:
+    handler: src/incidencia/listar-incidencia/handler.handler
     events:
       - httpApi:
           method: GET
-          path: /events/{eventId}
-  listarEventos:
-    name: ${self:service}-${self:provider.stage}-listarEventos
-    handler: src/eventos/listar-eventos/handler.listarEventosHandler
+          path: /incidencia
+  modificarIncidencia:
+    handler: src/incidencia/modificar-incidencia-incidencia/handler.handler
+    events:
+      - httpApi:
+          method: PATCH
+          path: /incidencia
+  crearMedidaCorrectiva:
+    handler: src/medida-correctiva/crear-medida-correctiva/handler.handler
+    events:
+      - httpApi:
+          method: POST
+          path: /medida-correctiva
+  listarMedidaCorrectiva:
+    handler: src/medida-correctiva/listar-medida-correctiva/handler.handler
     events:
       - httpApi:
           method: GET
-          path: /events
-  crearUsuario:
-    name: ${self:service}-${self:provider.stage}-crearUsuario
-    handler: src/usuarios/crear-usuario/handler.handler
-    events:
-      - httpApi:
-          method: POST
-          path: /users
-  consultarInscripcion:
-    handler: src/inscripciones/consultar-inscripcion/handler.handler
-    events:
-      - httpApi:
-          method: GET
-          path: /events/{eventId}/registrations/{userId}
-  inscribirUsuario:
-    handler: src/inscripciones/inscribir-usuario/handler.handler
-    events:
-      - httpApi:
-          method: POST
-          path: /events/{eventId}/registrations
-      - httpApi:
-          method: POST
-          path: /events/{eventId}/registrations/{userId}
+          path: /medida-correctiva      
 
 resources:
   Resources:
-    TablaObras:
+    TablaPlantas:
       Type: AWS::DynamoDB::Table
       Properties:
-        TableName: OBRAS
+        TableName: PLANTAS
         BillingMode: PAY_PER_REQUEST
         AttributeDefinitions:
-          - AttributeName: OBRA_ID
+          - AttributeName: PLANTA_ID
             AttributeType: N
         KeySchema:
-          - AttributeName: OBRA_ID
+          - AttributeName: PLANTA_ID
             KeyType: HASH        
     TablaIncidencias:
       Type: AWS::DynamoDB::Table
@@ -112,15 +100,15 @@ resources:
         AttributeDefinitions:
           - AttributeName: INCIDENCIA_ID
             AttributeType: N
-          - AttributeName: OBRA_ID
+          - AttributeName: PLANTA_ID
             AttributeType: N
         KeySchema:
           - AttributeName: INCIDENCIA_ID
             KeyType: HASH
         GlobalSecondaryIndexes:
-              - IndexName: PorObra
+              - IndexName: PorPlanta
                 KeySchema:
-                  - AttributeName: OBRA_ID
+                  - AttributeName: PLANTA_ID
                     KeyType: HASH
                   - AttributeName: INCIDENCIA_ID
                     KeyType: RANGE
@@ -129,6 +117,32 @@ resources:
                   NonKeyAttributes:
                     - DESCRIPCION
                     - PRIORIDAD
+                    - UBICACION
+    TablaMedidasCorrectivas:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: MEDIDA_CORRECTIVA
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: MEDIDA_CORRECTIVA_ID
+            AttributeType: N
+          - AttributeName: INCIDENCIA_ID_ID
+            AttributeType: N
+        KeySchema:
+          - AttributeName: MEDIDA_CORRECTIVA_ID
+            KeyType: HASH
+        GlobalSecondaryIndexes:
+              - IndexName: PorIncidencia
+                KeySchema:
+                  - AttributeName: INCIDENCIA_ID
+                    KeyType: HASH
+                  - AttributeName: MEDIDA_CORRECTIVA_ID
+                    KeyType: RANGE
+                Projection:
+                  ProjectionType: INCLUDE
+                  NonKeyAttributes:
+                    - NOMBRE
+                    - CATEGORIA             
 
     FestivalCheckInEventos:
       Type: AWS::DynamoDB::Table
