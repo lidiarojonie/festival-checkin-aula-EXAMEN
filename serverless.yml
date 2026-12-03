@@ -84,7 +84,7 @@ resources:
     TablaPlantas:
       Type: AWS::DynamoDB::Table
       Properties:
-        TableName: PLANTAS
+        TableName: PLANTAS_examen-ch28-20261203
         BillingMode: PAY_PER_REQUEST
         AttributeDefinitions:
           - AttributeName: PLANTA_ID
@@ -95,7 +95,7 @@ resources:
     TablaIncidencias:
       Type: AWS::DynamoDB::Table
       Properties:
-        TableName: INCIDENCIAS
+        TableName: INCIDENCIAS_examen-ch28-20261203
         BillingMode: PAY_PER_REQUEST
         AttributeDefinitions:
           - AttributeName: INCIDENCIA_ID
@@ -121,7 +121,7 @@ resources:
     TablaMedidasCorrectivas:
       Type: AWS::DynamoDB::Table
       Properties:
-        TableName: MEDIDA_CORRECTIVA
+        TableName: MEDIDA_CORRECTIVA_examen-ch28-20261203
         BillingMode: PAY_PER_REQUEST
         AttributeDefinitions:
           - AttributeName: MEDIDA_CORRECTIVA_ID
