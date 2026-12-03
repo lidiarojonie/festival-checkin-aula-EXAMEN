@@ -1,7 +1,7 @@
 /*
-curl -i -X POST "URL_DE_TU_API/obras" \
-  -H 'Content-Type: application/json' \
-  -d '{"nombre":"Reforma de la plaza","presupuestoEuros":15000}'
+curl -i -X POST "URL_DE_TU_API/plantas" \
+    -H 'Content-Type: application/json' \
+    -d '{"nombre":"Laurel joven","alturaCm":45,"sector":"Umbráculo"}'
 */
 import { json, responderErrorHttp } from '../../http/respuesta.mjs';
 import { crearPlantasService } from './service.mjs';

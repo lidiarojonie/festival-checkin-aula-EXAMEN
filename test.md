@@ -17,10 +17,13 @@ curl -i -X POST "URL_DE_TU_API/plantas/ID_PLANTA_1/incidencias" \
     -d '{"descripcion":"Gotero obstruido","prioridad":45,"ubicacion":"Gotero de la maceta"}'
 
 
-## Listar incidencia
+## Listar incidencias
 curl -i "URL_DE_TU_API/plantas/ID_PLANTA_1/incidencias"
 
 ## Modificar prioridad incidencia
 curl -i -X PATCH "URL_DE_TU_API/plantas/ID_PLANTA_1/incidencias" \
     -H 'Content-Type: application/json' \
     -d '{"prioridad":3}'
+
+## Listar otra vez incidencias
+curl -i "URL_DE_TU_API/plantas/ID_PLANTA_1/incidencias"    

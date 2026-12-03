@@ -1,21 +1,10 @@
+/*
+curl -i "URL_DE_TU_API/plantas/ID_PLANTA_1/incidencias"
+ */
+
 import { json, responderErrorHttp } from '../../http/respuesta.mjs';
 import { listarIncidenciasService } from './service.mjs';
 
-/**
- * Envía {} para pedir la primera página. Para avanzar, envía el valor de siguienteCursor como cursor.
- * API Gateway entrega el cursor opcional en event.queryStringParameters.
- * @param {{ cursor?: string }} event El cursor se envía como texto, por ejemplo {"cursor":"3"}.
- * @example
- * npx --no-install serverless invoke \
- *   --function listarEventos \
- *   --aws-profile "$AWS_PROFILE" \
- *   --data '{}'
- *
- * @example HTTP desde la terminal con la URL del despliegue en api_url.
- * curl -i "$api_url/events"
- * # Para pedir la página siguiente, usa el siguienteCursor que recibiste.
- * curl -i "$api_url/events?cursor=3"
- */
 export async function listarIncidenciasHandler(incidencia) {
   const esHttp = Boolean(incidencia?.requestContext?.http);
   try {
